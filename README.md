@@ -4,10 +4,7 @@ Code, data and results of the paper. A BiLSTM with attention is trained to recog
 the 12 most frequent makams of SymbTr v2.4.3 from note sequences, and controlled
 experiments show what the model uses and whether its attention weights can be trusted.
 
-Tag `jnmr-r1` marks the state of the first revision. Two earlier trainings of the same
-pipeline, which the paper refers to for the duration analysis, are kept in the history of
-the repository: tag `jnmr-r1-prelim` and commit `0dbc397`. Their pitch-enrichment tables and attention
-reports are also stored in `results/earlier_trainings/` (`prelim_*` and `first_deterministic_*`).
+Tag `jnmr-r1` marks the state of the first revision. The pitch-enrichment tables and attention reports of two earlier trainings of the same pipeline, which the paper refers to for the duration analysis, are stored in `results/earlier_trainings/` (`prelim_*` and `first_deterministic_*`).
 
 ## Data
 
@@ -20,11 +17,6 @@ are redistributed here under the same license. If you use them, please cite:
 > M. K. Karaosmanoğlu (2012). A Turkish makam music symbolic database for music
 > information retrieval: SymbTr. In Proceedings of the 13th International Society for
 > Music Information Retrieval Conference (ISMIR), pp. 223-228.
-
-## License
-
-The code is released under the MIT License (see `LICENSE`). The SymbTr score files and the
-files derived from them keep the SymbTr license described above.
 
 ## How to run
 
