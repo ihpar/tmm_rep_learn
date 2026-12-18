@@ -50,16 +50,6 @@ on one consumer GPU.
 * `QUICK_TEST = True` in the second code cell of a notebook makes a tiny dry run of every step
   (1 epoch, 3 batches) and writes to `results_quick_test/` and `figs_quick_test/`. Use it to
   check the setup before the long run.
-* A notebook can also run without the browser staying open (the outputs are saved into the
-  notebook):
-  `nohup jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 1_train.ipynb &`
-* Nothing is passed on the command line. Every experiment is a function call with named
-  parameters, e.g.
-
-```python
-run_experiment(tag="no_dur", seed=0, device=device, features=["pc", "acc", "oct", "meas"])
-evaluate_trained_model(tag="full", seed=0, device=device, test_transpose=9)
-```
 
 ## Files
 
