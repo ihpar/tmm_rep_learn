@@ -76,6 +76,13 @@ class FileParser:
             pc = sharp_repr[0]
             if len(sharp_repr) > 1:
                 acc = sharp_repr[1:]
+            # Octave numbers increment at C. When the enharmonic conversion
+            # crosses the B/C boundary the written octave must follow:
+            #   C6b4 -> B#5 (octave 5, not 6);  B4#5 -> C#1 of octave 5.
+            if pitch_str[0] == "C" and pc == "B":
+                oct -= 1
+            elif pitch_str[0] == "B" and pc == "C":
+                oct += 1
         return pc, acc, oct
 
     def parse_line(self, tokens, prev_offset):
@@ -99,7 +106,7 @@ class FileParser:
         returns list[[PC, Acc, Oct, Dur, MeasureBoundry]]
         """
         lines = None
-        with open(file_path, "r") as in_file:
+        with open(file_path, "r", encoding="utf-8") as in_file:
             lines = in_file.readlines()
         notes = []
         prev_meas = "end"
@@ -140,12 +147,12 @@ def main():
     from pprint import pprint
     fp = FileParser()
     """ 
-    data/txt/zzerr-rast--sarki--agiraksak--muy-i_julidem--sakir_aga.txt
+    data/txt/rast--sarki--agiraksak--muy-i_julidem--sakir_aga.txt
     data/txt/muhayyer--bozlak--serbest--havayi_da--asaf_guven.txt
     data/txt/saba--miraciye--serbest--pes_heman--nayi_osman_dede.txt
     """
     notes = fp.parse_file(
-        "data/txt/zzerr-rast--sarki--agiraksak--muy-i_julidem--sakir_aga.txt")
+        "data/txt/rast--sarki--agiraksak--muy-i_julidem--sakir_aga.txt")
     pprint(notes)
 
 

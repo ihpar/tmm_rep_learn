@@ -1,0 +1,14 @@
+# The libraries the code uses, in the versions that produced results/.
+# The complete list of installed packages is in environment_freeze.txt.
+#
+# Install PyTorch first, with the build that matches the GPU driver of the
+# machine (see https://pytorch.org/get-started), for example:
+#     pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu129
+# then:
+#     pip install -r requirements.txt
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+notebook==7.6.3
